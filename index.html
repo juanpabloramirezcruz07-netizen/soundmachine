@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOUNDMACHINE</title>
+<meta name="claude:search" content="Official website for SOUNDMACHINE, a live electronic audiovisual performance project from Guadalajara, Mexico. Visitors read the artist statement and biography, see live dates, watch live set recordings, explore the concept, check the technical rider and stage plot, and find booking contacts. Black and white live photography with a red accent and bold grotesque type. Also an artist page, electronic press kit or EPK site.">
+<meta name="description" content="SOUNDMACHINE is a live electronic audiovisual performance project from Guadalajara, Mexico: hardware instruments and synchronized visuals, performed 100% live. Booking for festivals, galleries and contemporary art spaces.">
+<meta name="theme-color" content="#060607">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://soundmachinemx.com/">
+<!-- Share preview for WhatsApp, Facebook, X -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://soundmachinemx.com/">
+<meta property="og:title" content="SOUNDMACHINE: live electronic A/V performance">
+<meta property="og:description" content="Electronic music as an audiovisual system, performed live. Hardware instruments and synchronized visuals from Guadalajara, Mexico.">
+<meta property="og:image" content="https://soundmachinemx.com/images/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060607;--bg2:#0b0b0d;--line:#26262b;--ink:#f1f1ef;--mute:#b4b4b9;--dim:#8d8d93;--red:#e5372e;--sans:'Archivo','Helvetica Neue',Helvetica,Arial,sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:300 18px/1.6 var(--sans);overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--sans);margin:0;line-height:1.06}
+h2{font-size:clamp(32px,4vw,52px);font-weight:600;letter-spacing:-.01em;max-width:22ch}
+h3{font-size:22px;font-weight:600}
+p{margin:0}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));border-top:1px solid var(--line)}
+.in{max-width:1240px;margin-inline:auto}
+.scroll{overflow-x:auto}
+.lab{font:500 14px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:12px}
+.lab::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--red);flex:none}
+.lede{font-size:clamp(18px,1.6vw,21px);color:var(--mute);max-width:58ch;margin-top:20px}
+.photo{filter:grayscale(1) contrast(1.06);object-fit:cover;width:100%;height:100%}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:1.5px solid var(--ink);color:var(--ink);font:700 18px var(--sans);text-decoration:none}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+.skip{position:absolute;left:16px;top:-60px;z-index:20;background:var(--red);color:#fff;padding:12px 16px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+
+/* nav */
+.nav{z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.nav .in{display:flex;align-items:center;gap:6px 24px;flex-wrap:wrap}
+.mark{display:flex;align-items:center;gap:10px;font:800 20px var(--sans);letter-spacing:-.01em;text-decoration:none}
+.mark i{width:10px;height:10px;border-radius:50%;background:var(--red)}
+.links{display:flex;gap:2px;flex:1;justify-content:center;white-space:nowrap}
+.links a{flex:none;text-decoration:none;color:var(--mute);padding:10px 12px;font-weight:500;font-size:16px}
+.links a:hover{color:var(--ink)}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:var(--red);color:#fff;font-weight:700;font-size:16px;text-decoration:none}
+@media(min-width:820px){.nav{position:sticky;top:0}}
+@media(max-width:819px){.links{order:3;flex-basis:100%;justify-content:flex-start;margin-inline:-12px}.pill{margin-left:auto}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);min-height:min(88vh,900px);border-bottom:1px solid var(--line)}
+.hcopy{container-type:inline-size;display:flex;flex-direction:column;justify-content:center;gap:26px;padding:clamp(40px,6vw,88px) clamp(24px,4vw,64px) clamp(40px,6vw,88px) max(5vw,16px)}
+.word{font-weight:900;font-size:12cqi;line-height:.9;letter-spacing:-.03em;white-space:nowrap}
+.state{font-size:clamp(24px,2.6vw,34px);font-weight:600;line-height:1.15;max-width:20ch}
+.hcopy .lede{margin:0;font-size:18px;max-width:46ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.hpic{position:relative;overflow:hidden}
+.hpic img{position:absolute;inset:0;object-position:52% 40%}
+.hpic figcaption{position:absolute;left:20px;bottom:16px;font:400 13px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#d8d8dc;text-shadow:0 1px 8px #000}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.hpic{order:-1;aspect-ratio:16/10}.hcopy{padding-right:max(5vw,16px)}}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.facts div{padding:clamp(22px,3vw,36px) max(2.5vw,16px);border-right:1px solid var(--line)}
+.facts div:last-child{border-right:0}
+.facts b{display:block;font:800 clamp(36px,4.4vw,60px)/1 var(--sans);letter-spacing:-.03em}
+.facts span{display:block;color:var(--mute);margin-top:10px;font-size:16px;line-height:1.45}
+@media(max-width:860px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(2){border-right:0}.facts div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+
+/* two-column bands */
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,80px);align-items:start}
+.two.flip{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+@media(max-width:900px){.two,.two.flip{grid-template-columns:minmax(0,1fr)}}
+.two h2{margin-top:22px}
+.frame{aspect-ratio:4/5;overflow:hidden;background:var(--bg2)}
+.frame.wide{aspect-ratio:16/10}
+.cap{font:400 13px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-top:12px}
+
+/* shows */
+.empty{margin-top:32px;padding:28px;border:1px solid var(--line);background:var(--bg2)}
+.empty b{display:block;font-size:24px;font-weight:600}
+.empty p{color:var(--mute);margin:8px 0 20px}
+.sub{margin-top:44px}
+.shows{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--line)}
+.show{display:grid;grid-template-columns:5.4em minmax(0,1fr) auto;gap:6px 24px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.date b{display:block;font:800 38px/1 var(--sans);letter-spacing:-.02em}
+.date span{font:400 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.where b{display:block;font-size:21px;font-weight:600}
+.where span{color:var(--mute);font-size:16px}
+.tag{font:500 13px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+.tag.up{color:var(--red)}
+@media(max-width:560px){.show{grid-template-columns:4.6em minmax(0,1fr)}.tag{grid-column:2}}
+.places{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.places span{border:1px solid #3a3a40;padding:8px 14px;font:500 14px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#d6d6da}
+
+/* watch */
+.vids{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line)}
+.vids a{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:18px;align-items:center;min-height:76px;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.vids a:hover .vt{color:var(--red)}
+.play{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center}
+.play svg{width:14px;height:14px;fill:var(--ink);margin-left:2px}
+.vt{font-size:22px;font-weight:500;transition:color .15s}
+.go{font:500 13px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+@media(max-width:560px){.vids a{grid-template-columns:44px minmax(0,1fr)}.go{display:none}}
+.more{margin-top:24px;color:var(--mute)}
+.more a{color:var(--ink);text-decoration-color:var(--red);text-underline-offset:4px}
+
+/* listen */
+[hidden]{display:none!important}
+.plat{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.plat:empty{display:none}
+.rels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 20px;margin-top:44px}
+.rels:empty{display:none}
+@media(max-width:900px){.rels{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rel .cov{aspect-ratio:1;background:var(--bg2);border:1px solid var(--line);overflow:hidden;position:relative}
+.rel .cov img{width:100%;height:100%;object-fit:cover}
+.rel .ph{position:absolute;inset:0;padding:16px;display:flex;flex-direction:column;justify-content:space-between;font:800 clamp(18px,2vw,26px)/1.05 var(--sans);letter-spacing:-.01em}
+.rel .ph i{width:12px;height:12px;border-radius:50%;background:var(--red)}
+.rel h3{margin-top:14px;font-size:19px}
+.rel .meta{font:400 13px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-top:6px}
+.rel .rl{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px}
+.rel .rl a{font:500 14px var(--mono);color:var(--red);text-decoration:none;padding:6px 0}
+.rel .rl a:hover{color:var(--ink)}
+
+/* concept */
+.data{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:40px}
+.data div{background:var(--bg2);padding:clamp(18px,2.4vw,30px);font:500 15px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#d6d6da}
+@media(max-width:640px){.data{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);margin-top:clamp(48px,6vw,88px);padding-top:clamp(32px,4vw,56px);border-top:1px solid var(--line)}
+@media(max-width:860px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+.cgrid h3{font-size:clamp(24px,2.4vw,30px);margin-top:18px;max-width:22ch}
+.cgrid p{color:var(--mute);margin-top:16px;max-width:52ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{border:1px solid #3a3a40;padding:8px 14px;font-size:17px;font-weight:500;color:var(--ink)}
+.refs{margin-top:22px;font:400 14px/1.9 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#d6d6da}
+
+/* about */
+.about .lede{color:var(--mute)}
+.bio p{margin-top:20px;max-width:56ch;color:var(--mute)}
+.bio p:first-of-type{color:var(--ink);font-size:clamp(19px,1.7vw,22px)}
+.hl{list-style:none;margin:36px 0 0;padding:0;border-top:1px solid var(--line)}
+.hl li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:16px 0;border-bottom:1px solid var(--line);font-size:19px;font-weight:400}
+.hl li::before{content:"→";color:var(--red);font-family:var(--mono)}
+
+/* rider */
+.rider{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:40px}
+.rider>div{background:var(--bg2);padding:clamp(22px,2.6vw,34px)}
+.rider h3{font:500 14px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.rider ul{list-style:none;margin:14px 0 0;padding:0}
+.rider li{padding:5px 0;color:#d6d6da;font-size:17px;line-height:1.45}
+.rider .big{font:800 clamp(30px,3vw,40px)/1 var(--sans);letter-spacing:-.02em;color:var(--ink);margin-top:14px}
+@media(max-width:900px){.rider{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.rider{grid-template-columns:minmax(0,1fr)}}
+.plot{margin-top:40px;border:1px solid #3a3a40;padding:clamp(18px,3vw,36px);display:grid;gap:16px;font:500 13px/1.35 var(--mono);letter-spacing:.08em;text-transform:uppercase;text-align:center;color:#d6d6da}
+.plot .box{border:1px solid #55555c;background:#101013;padding:16px 10px}
+.plot .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.plot .ends{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.plot .ends .box{padding:12px 16px}
+.plot .dim{color:var(--dim)}
+.plot .aud{border-top:1px dashed #3a3a40;padding-top:14px;letter-spacing:.4em;color:var(--dim)}
+@media(max-width:560px){.plot .row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.plothead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:56px}
+.plothead h3{font-size:24px}
+
+/* booking */
+.book{background:var(--bg2)}
+.book h2{font-size:clamp(40px,5.4vw,72px);font-weight:800;letter-spacing:-.025em;max-width:12ch}
+.contact{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.contact li{display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid #3a3a40}
+.contact .k{font:500 13px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.contact .v{font-size:clamp(18px,1.8vw,22px);font-weight:500;overflow-wrap:anywhere}
+.contact .v a{text-decoration-color:var(--red);text-underline-offset:4px}
+.contact .v a+a{margin-left:14px}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,72px) max(5vw,16px) 28px;overflow:hidden}
+.fin{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px}
+.sm{font:900 clamp(96px,16vw,220px)/.78 var(--sans);letter-spacing:-.05em}
+.flinks{display:flex;flex-wrap:wrap;gap:4px 20px}
+.flinks a{color:var(--mute);text-decoration:none;padding:10px 0;font-weight:500}
+.flinks a:hover{color:var(--ink)}
+.copy{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:36px;font:400 13px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.vt{transition:none}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="in">
+    <a class="mark" href="#top">SOUNDMACHINE<i></i></a>
+    <nav class="links scroll" aria-label="Sections">
+      <a href="#live">Live</a>
+      <a href="#watch">Watch</a>
+      <a href="#listen" data-listen hidden>Listen</a>
+      <a href="#concept">Concept</a>
+      <a href="#about">About</a>
+      <a href="#rider">Rider</a>
+    </nav>
+    <a class="pill" href="#booking">Book a show</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" aria-label="Introduction">
+  <div class="hcopy">
+    <p class="lab">Live electronic A/V performance · Guadalajara, Mexico</p>
+    <h1 class="word">SOUNDMACHINE</h1>
+    <p class="state">Electronic music as an audiovisual system, performed live.</p>
+    <p class="lede">Every performance is executed live with hardware instruments and synchronized visuals. No pre-recorded sets. No playback. Every sound is created, manipulated and performed in real time.</p>
+    <div class="cta">
+      <a class="btn red" href="#watch">Watch live sets</a>
+      <a class="btn" href="#booking">Book a show</a>
+    </div>
+  </div>
+  <figure class="hpic" style="margin:0">
+    <img class="photo" src="images/tunnel.jpg" width="2000" height="1125" alt="SOUNDMACHINE performing at a hardware table in front of an LED wall of glowing frames">
+    <figcaption>Live A/V set</figcaption>
+  </figure>
+</section>
+
+<div class="facts">
+  <div><b>20+</b><span>years in electronic music production and performance</span></div>
+  <div><b>4</b><span>countries performed: Mexico, Japan, England and Scotland</span></div>
+  <div><b>100%</b><span>live: no DJ software, no pre-recorded mixes, no playlists</span></div>
+  <div><b>30–60</b><span>minute set, flexible to the event</span></div>
+</div>
+
+<section class="band" id="live">
+  <div class="in two">
+    <div>
+      <p class="lab">Live dates</p>
+      <h2>Performed 100% live. Every show is unique.</h2>
+      <div id="upcoming"></div>
+      <div class="sub">
+        <p class="lab">Recent</p>
+        <ul class="shows" id="past"></ul>
+      </div>
+      <div class="sub">
+        <p class="lab">Performed in</p>
+        <div class="places"><span>Mexico</span><span>Japan</span><span>England</span><span>Scotland</span></div>
+      </div>
+    </div>
+    <figure style="margin:0">
+      <div class="frame"><img class="photo" src="images/silhouette.jpg" width="786" height="1400" loading="lazy" alt="SOUNDMACHINE in silhouette at the machines against a projected texture"></div>
+      <figcaption class="cap">Hardware set with projected visuals</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band" id="watch">
+  <div class="in two flip">
+    <figure style="margin:0">
+      <div class="frame wide"><img class="photo" src="images/stage.jpg" width="1800" height="1012" loading="lazy" alt="SOUNDMACHINE on stage at a table of instruments in front of a glitching LED wall"></div>
+      <figcaption class="cap">Audio-reactive LED wall</figcaption>
+    </figure>
+    <div>
+      <p class="lab">Watch</p>
+      <h2>Selected live recordings</h2>
+      <ul class="vids" id="vids"></ul>
+      <p class="more">More on YouTube at <a href="https://youtube.com/soundmachinemx">youtube.com/soundmachinemx</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="listen" data-listen hidden>
+  <div class="in">
+    <p class="lab">Listen</p>
+    <h2 style="margin-top:22px">Recorded music</h2>
+    <div class="plat" id="plat"></div>
+    <div class="rels" id="rels"></div>
+  </div>
+</section>
+
+<section class="band" id="concept">
+  <div class="in">
+    <p class="lab">Concept</p>
+    <h2 style="margin-top:22px">The gradual disappearance of identity within technological systems.</h2>
+    <p class="lede">SOUNDMACHINE explores the intersection of technology, surveillance, algorithmic systems and human identity. The stage becomes an audiovisual environment where rhythm, texture, light and movement form a language for reflecting on the digital condition.</p>
+    <div class="data">
+      <div>Biometric data</div><div>Browsing history</div><div>Purchasing behavior</div>
+      <div>GPS locations</div><div>Social interactions</div><div>Algorithmic profiles</div>
+    </div>
+    <p class="lede">These invisible systems form the conceptual foundation of each performance. The music explores the tension between humanity and computation through evolving rhythms, fragmented melodies, controlled noise and machine-like structures.</p>
+    <div class="cgrid">
+      <div>
+        <p class="lab">Audiovisual</p>
+        <h3>Visuals are not decoration. They are another performer.</h3>
+        <p>Minimal geometric structures, monochromatic graphics, data streams, abstract motion and audio-reactive systems create a unified audiovisual narrative, evolving with the music as one continuous system.</p>
+        <p class="refs">Data visualization / Digital architecture / Machine interfaces / Information systems / Algorithmic patterns</p>
+        <figure style="margin:28px 0 0">
+          <div class="frame wide"><img class="photo" src="images/grid.jpg" width="1600" height="899" loading="lazy" alt="SOUNDMACHINE performing in front of a projected grid of bars and lines"></div>
+        </figure>
+      </div>
+      <div>
+        <p class="lab">Sound</p>
+        <h3>Rhythmic precision, cinematic texture, live interpretation.</h3>
+        <div class="chips"><span>IDM</span><span>Breakbeat</span><span>Glitch</span><span>Experimental</span><span>Ambient</span><span>Noise</span><span>Bass music</span><span>Leftfield electronica</span></div>
+        <p>Influences span experimental composition and contemporary electronic performance, emphasizing originality, precision and live interpretation.</p>
+        <ul class="hl">
+          <li>100% original music</li>
+          <li>Live hardware performance</li>
+          <li>Real-time sequencing</li>
+          <li>Live sound manipulation</li>
+          <li>Audiovisual synchronization</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band about" id="about">
+  <div class="in two flip">
+    <figure style="margin:0">
+      <div class="frame"><img class="photo" src="images/columns.jpg" width="786" height="1400" loading="lazy" alt="SOUNDMACHINE silhouetted at a laptop and controllers between tall columns of light"></div>
+    </figure>
+    <div class="bio">
+      <p class="lab">Biography</p>
+      <h2>Two decades of hardware-based performance.</h2>
+      <p>Based in Guadalajara, Mexico, SOUNDMACHINE is a live electronic artist focused on original hardware-based performance, combining intricate rhythmic programming with cinematic textures and minimalist audiovisual design.</p>
+      <p>With more than twenty years in electronic music production and performance, the project spans underground experimental events and international stages, and is built for festivals, galleries and contemporary art spaces.</p>
+      <ul class="hl">
+        <li>Founder of EMOMx, Electronic Music Open Movement Mexico</li>
+        <li>International performances in Japan, England and Scotland</li>
+        <li>Active contributor to Mexico's live electronic music community</li>
+        <li>Hardware-focused audiovisual performances</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="rider">
+  <div class="in">
+    <p class="lab">Technical rider · 1 artist · live A/V set</p>
+    <h2 style="margin-top:22px">Simple, festival-friendly setup</h2>
+    <p class="lede">The entire performance fits on a single table, designed for fast changeovers and seamless integration into festival, club, gallery and cultural venue environments.</p>
+    <div class="rider">
+      <div><h3>Audio</h3><ul><li>Stereo output L/R to 2 × professional DI boxes</li><li>FOH mixing console</li><li>1 × monitor wedge, full mix</li></ul></div>
+      <div><h3>Video</h3><ul><li>1 × HDMI output from laptop</li><li>Projector or LED screen behind the artist</li><li>Native resolution 1920 × 1080</li></ul></div>
+      <div><h3>Stage area</h3><p class="big">2 × 2.5 m</p><ul><li>Minimum stage area</li><li>1 × sturdy table, about 180 × 100 cm</li><li>4–6 power outlets at the table</li></ul></div>
+      <div><h3>Hardware, provided by artist</h3><ul><li>Elektron Analog Rytm MKII</li><li>Native Instruments Maschine MK3</li><li>MacBook Pro M5 Pro</li><li>MIDI controller</li></ul></div>
+      <div><h3>Timing</h3><ul><li>Set-up: 30 min</li><li>Soundcheck: 30 min</li><li>Teardown: 15–20 min</li><li>Set length: 30–60 min, flexible</li></ul></div>
+      <div><h3>Logistics</h3><ul><li>All instruments travel with the artist</li><li>No backline beyond table, DIs and screen or video projector</li><li>Configuration expandable per performance</li></ul></div>
+    </div>
+    <div class="plothead"><h3>Stage plot</h3><p class="lab">Top view</p></div>
+    <div class="plot" role="img" aria-label="Stage plot, top view: projection screen or LED wall behind the artist; a table holding laptop, MIDI controller for visuals, Analog Rytm MKII and Maschine MK3; monitor left and right with 4 to 6 power outlets; audience in front">
+      <div class="box">Projection screen / LED wall, behind artist</div>
+      <div class="dim">Artist</div>
+      <div class="row"><div class="box">Laptop</div><div class="box">MIDI ctrl, visuals</div><div class="box">Analog Rytm MKII</div><div class="box">Maschine MK3</div></div>
+      <div class="dim">Table · HDMI to screen · stereo L/R to FOH via DI</div>
+      <div class="ends"><div class="box">Monitor L</div><div class="box">Power × 4–6</div><div class="box">Monitor R</div></div>
+      <div class="aud">Audience</div>
+    </div>
+  </div>
+</section>
+
+<section class="band book" id="booking">
+  <div class="in two">
+    <div>
+      <p class="lab">Booking &amp; press</p>
+      <h2 style="margin-top:22px">Let's build the show together.</h2>
+      <p class="lede">Available worldwide for festivals, galleries and contemporary art spaces. High-resolution press photos available on request.</p>
+    </div>
+    <ul class="contact">
+      <li><span class="k">Email</span><span class="v"><a href="mailto:soundmachinemx@gmail.com">soundmachinemx@gmail.com</a></span></li>
+      <li><span class="k">Phone / WhatsApp</span><span class="v"><a href="https://wa.me/523318408445">+52 33 1840 8445</a></span></li>
+      <li><span class="k">Instagram</span><span class="v"><a href="https://instagram.com/soundmachinemx">@soundmachinemx</a><a href="https://instagram.com/emomx">@emomx</a></span></li>
+      <li><span class="k">YouTube</span><span class="v"><a href="https://youtube.com/soundmachinemx">youtube.com/soundmachinemx</a></span></li>
+      <li><span class="k">Base</span><span class="v">Guadalajara, Mexico</span></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="in">
+    <div class="fin">
+      <div class="sm" aria-hidden="true">SM</div>
+      <nav class="flinks" aria-label="Footer">
+        <a href="#live">Live</a><a href="#watch">Watch</a><a href="#listen" data-listen hidden>Listen</a><a href="#concept">Concept</a><a href="#about">About</a><a href="#rider">Rider</a><a href="#booking">Booking</a>
+      </nav>
+    </div>
+    <div class="copy"><span>© 2026 SOUNDMACHINE</span><span>Sound + image = one continuous system</span></div>
+  </div>
+</footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* =====================================================================
+   EDIT YOUR CONTENT HERE. See README.md for step-by-step help.
+   ===================================================================== */
+
+/* Music profiles. Paste each full link between the quotes.
+   Leave a link empty ('') to hide its button. While every link here
+   and every release below is empty, the Listen section stays hidden. */
+const LISTEN = {
+  spotify: '',
+  bandcamp: '',
+  soundcloud: '',
+  apple: '',
+  youtubeMusic: ''
+};
+
+/* Releases, newest first. Copy the example line, remove the // in front,
+   and fill it in. cover is optional: put the image in images/covers/.
+   Example:
+   { title: 'Datos humanos', type: 'EP', year: 2026, cover: 'images/covers/datos-humanos.jpg', links: { spotify: 'https://…', bandcamp: 'https://…', soundcloud: 'https://…' } },
+*/
+const RELEASES = [
+];
+
+/* Live dates: date (YYYY-MM-DD), event, place, time, note.
+   Dates from today onwards show as upcoming; older ones move to Recent. */
+const SHOWS = [
+  { d: '2026-11-22', event: 'Synthelajara', place: 'C3 Stage', time: '11:30 AM', note: 'Datos humanos' }
+];
+/* Live videos: [title, link] */
+const VIDEOS = [
+  ['Live A/V set, excerpt I', 'https://drive.google.com/file/d/1ulmkhzQpK2kQ-nz6NI-2cGwBcNy53P92/view?usp=sharing'],
+  ['Live A/V set, excerpt II', 'https://drive.google.com/file/d/1dIwd1tmMU2u3rdQMSIsRWgPfLTvGMA0p/view?usp=sharing'],
+  ['Live A/V set, excerpt III', 'https://drive.google.com/file/d/1EVzz42O5YPpKLUnHng7NVLCeKszn8WPp/view?usp=sharing'],
+  ['Live A/V set, excerpt IV', 'https://drive.google.com/file/d/16EAz_8MLPpxUJq33cWDp3S1dME6ZwI9e/view?usp=sharing'],
+  ['Live A/V set, excerpt V', 'https://drive.google.com/file/d/1vB3jd5tLtccs3xkEu7Adm8FTsq6VLM0Y/view?usp=sharing']
+];
+/* ======================= end of editable content ======================= */
+
+const NAMES = { spotify: 'Spotify', bandcamp: 'Bandcamp', soundcloud: 'SoundCloud', apple: 'Apple Music', youtubeMusic: 'YouTube Music' };
+const ok = u => typeof u === 'string' && /^https?:\/\//.test(u.trim());
+
+const day = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const today = new Date(); today.setHours(0, 0, 0, 0);
+const f = (d, o) => d.toLocaleDateString('en-GB', o);
+const row = (s, up) => {
+  const d = day(s.d);
+  const meta = [s.place, s.time, s.note && 'Set: ' + s.note].filter(Boolean).join(' · ');
+  return `<li class="show"><div class="date"><b>${d.getDate()}</b><span>${f(d, { weekday: 'short' })} ${f(d, { month: 'short' })} ${d.getFullYear()}</span></div><div class="where"><b>${esc(s.event)}</b><span>${esc(meta)}</span></div><span class="tag${up ? ' up' : ''}">${up ? 'Upcoming' : 'Played'}</span></li>`;
+};
+const up = SHOWS.filter(s => day(s.d) >= today).sort((a, b) => day(a.d) - day(b.d));
+const past = SHOWS.filter(s => day(s.d) < today).sort((a, b) => day(b.d) - day(a.d));
+$('upcoming').innerHTML = up.length
+  ? `<ul class="shows" style="margin-top:32px">${up.map(s => row(s, true)).join('')}</ul>`
+  : '<div class="empty"><b>No dates announced right now</b><p>Booking is open for festivals, galleries and contemporary art spaces.</p><a class="btn red" href="#booking">Book a show</a></div>';
+$('past').innerHTML = past.map(s => row(s, false)).join('');
+$('past').parentElement.hidden = !past.length;
+
+const plats = Object.entries(LISTEN).filter(([, u]) => ok(u));
+$('plat').innerHTML = plats.map(([k, u], i) => `<a class="btn${i ? '' : ' red'}" href="${esc(u.trim())}">${esc(NAMES[k] || k)}</a>`).join('');
+$('rels').innerHTML = RELEASES.filter(r => r && r.title).map(r => {
+  const links = Object.entries(r.links || {}).filter(([, u]) => ok(u));
+  const cov = r.cover
+    ? `<img src="${esc(r.cover)}" alt="Cover of ${esc(r.title)}" loading="lazy">`
+    : `<div class="ph"><i></i><span>${esc(r.title)}</span></div>`;
+  return `<article class="rel"><div class="cov">${cov}</div><h3>${esc(r.title)}</h3><p class="meta">${esc([r.type, r.year].filter(Boolean).join(' · '))}</p>${links.length ? `<div class="rl">${links.map(([k, u]) => `<a href="${esc(u.trim())}">${esc(NAMES[k] || k)} ↗</a>`).join('')}</div>` : ''}</article>`;
+}).join('');
+const hasMusic = plats.length > 0 || $('rels').children.length > 0;
+document.querySelectorAll('[data-listen]').forEach(el => { el.hidden = !hasMusic; });
+
+$('vids').innerHTML = VIDEOS.map(([t, u]) => `<li><a href="${esc(u)}"><span class="play"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1v12l10-6z"/></svg></span><span class="vt">${esc(t)}</span><span class="go">Watch ↗</span></a></li>`).join('');
+}
+</script>
+</body>
+</html>
