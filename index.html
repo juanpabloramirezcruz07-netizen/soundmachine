@@ -4,12 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SOUNDMACHINE</title>
-<meta name="claude:search" content="Official website of SOUNDMACHINE, a live electronic audiovisual act from Guadalajara, Mexico, playing IDM, breakbeat and drum and bass on hardware. Visitors watch looping black and white live clips, follow the five movements of the live show Datos humanos, check shows, the technical rider and stage plot, and find booking contacts. Black HUD-style design with an animated dot-matrix SM logo, viewfinder brackets and an acid lime accent. An artist site or electronic press kit.">
+<meta name="claude:search" content="Official website of SOUNDMACHINE, a live electronic audiovisual act from Guadalajara, Mexico, playing IDM, breakbeat and drum and bass on hardware. Visitors watch looping black and white live clips, follow the five movements of the live show Datos humanos, check shows, the technical rider and stage plot, and find booking contacts. Black HUD-style design with an animated dot-matrix SM logo, viewfinder brackets and an acid lime accent. An artist site or electronic press kit, readable in English, German and Spanish through a language menu in the header.">
 <meta name="description" content="SOUNDMACHINE: live electronic A/V from Guadalajara, Mexico. IDM, breakbeat and drum & bass performed 100% live on hardware, locked to audio-reactive monochrome visuals. Booking for festivals, clubs, galleries and art spaces.">
 <meta name="theme-color" content="#050505">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="canonical" href="https://soundmachinemx.com/">
+<link rel="alternate" hreflang="en" href="https://soundmachinemx.com/">
+<link rel="alternate" hreflang="de" href="https://soundmachinemx.com/?lang=de">
+<link rel="alternate" hreflang="es" href="https://soundmachinemx.com/?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://soundmachinemx.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://soundmachinemx.com/">
 <meta property="og:title" content="SOUNDMACHINE: live electronic A/V">
@@ -76,9 +80,34 @@ button{font:inherit;color:inherit}
 .mot{background:none;border:1px solid var(--line);min-height:36px;padding:0 10px;font:400 13px var(--mono);color:var(--mute);cursor:pointer}
 .mot:hover{color:var(--ink);border-color:#444}
 .pill{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:var(--lime);color:#050505;font-weight:600;font-size:15px;text-decoration:none}
-@media(max-width:1060px){.clock{display:none}}
+@media(max-width:1240px){.clock{display:none}}
 @media(max-width:860px){html{scroll-padding-top:118px}.nav{order:3;flex-basis:100%;justify-content:flex-start;margin-inline:-11px}.hud{margin-left:auto}}
-@media(max-width:600px){.top .mot{display:none}}
+@media(max-width:1100px){.top .mot{display:none}}
+
+/* language menu */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.lang{position:relative}
+.lbtn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 11px;background:none;border:1px solid var(--line);color:var(--ink);font:500 13px var(--mono);cursor:pointer;transition:border-color .2s}
+.lbtn:hover,.lbtn[aria-expanded="true"]{border-color:#555}
+.lbtn svg{fill:none;stroke:currentColor;stroke-width:1.3;flex:none}
+.lbtn .gl{width:15px;height:15px}
+.lbtn .cv{width:9px;height:6px;color:var(--dim);transition:transform .25s var(--ease)}
+.lbtn[aria-expanded="true"] .cv{transform:rotate(180deg)}
+.lmenu{position:absolute;right:0;top:calc(100% + 8px);z-index:30;min-width:196px;background:#050505;border:1px solid #3a3a37;padding:6px 0;box-shadow:0 18px 40px rgba(0,0,0,.6);animation:drop .22s var(--ease)}
+@keyframes drop{from{opacity:0;transform:translateY(-6px)}}
+.lmenu a{display:grid;grid-template-columns:8px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:46px;padding:0 16px;text-decoration:none;color:var(--mute);font:500 16px var(--sans);transition:color .2s,background .2s}
+.lmenu a::before{content:"";width:8px;height:8px;border:1px solid #555}
+.lmenu a:hover{color:var(--ink);background:#121212}
+.lmenu a[aria-current]{color:var(--ink)}
+.lmenu a[aria-current]::before{background:var(--lime);border-color:var(--lime)}
+.lmenu .k{font-size:12px}
+.swap main,.swap .nav{animation:swap .5s var(--ease)}
+@keyframes swap{from{opacity:.3}}
+h2,h3,.state{overflow-wrap:break-word}
+:lang(de) h2,:lang(de) h3,:lang(de) .state,:lang(de) .facts span{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:12 5 5}
+@media(max-width:600px){.top .in{column-gap:12px}.hud{gap:8px}.pill{padding:0 14px}}
+@media(max-width:400px){.mark{font-size:17px;gap:9px}.mark svg{width:32px}.lbtn{padding:0 9px;gap:6px}.lbtn .cv{display:none}}
+@media(max-width:359px){.mark .mk{display:none}}
 
 /* hero */
 .hero{position:relative;overflow:hidden;min-height:min(calc(100svh - 64px),900px);display:grid;align-items:center;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
@@ -270,7 +299,7 @@ button{font:inherit;color:inherit}
 .book{overflow:hidden;background:var(--bg2)}
 .book .beam{position:absolute;right:0;top:0;height:100%;width:min(46%,620px);object-fit:cover;opacity:.55;-webkit-mask-image:linear-gradient(90deg,transparent,#000 55%);mask-image:linear-gradient(90deg,transparent,#000 55%)}
 .book .in{position:relative}
-.book h2{font-size:clamp(40px,6vw,84px);font-weight:900;letter-spacing:-.04em;max-width:11ch;margin-top:20px}
+.book h2{font-size:clamp(34px,6vw,84px);font-weight:900;letter-spacing:-.04em;max-width:14ch;margin-top:20px;overflow-wrap:normal}
 .mail{display:inline-block;margin-top:32px;font:700 clamp(22px,3.3vw,44px)/1.15 var(--head);letter-spacing:-.02em;text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:3px;text-underline-offset:8px;overflow-wrap:anywhere}
 .mail:hover{color:var(--lime)}
 .contact{border-top:1px solid var(--ink);margin-top:40px;max-width:720px}
@@ -282,7 +311,7 @@ button{font:inherit;color:inherit}
 /* footer */
 footer{border-top:1px solid var(--line);padding:clamp(48px,6vw,88px) max(5vw,16px) 28px;overflow:hidden}
 .fin{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px}
-.big{width:min(560px,82vw);height:auto}
+footer .big{width:min(560px,82vw);height:auto}
 .flinks{display:flex;flex-wrap:wrap;gap:2px 20px}
 .flinks a{color:var(--mute);text-decoration:none;padding:10px 0;font-weight:500}
 .flinks a:hover{color:var(--ink)}
@@ -318,7 +347,7 @@ dialog::backdrop{background:rgba(0,0,0,.86)}
   <div class="in">
     <a class="mark" href="#top" aria-label="SOUNDMACHINE, back to top">
       <svg viewBox="0 0 366 200" aria-hidden="true"><path d="M0 0h176v43H0zM0 43h43v35H0zM0 78h176v44H0zM133 122h43v26h-43zM0 148h176v52H0zM191 0h175v43H191zM191 43h51v157h-51zM257 43h43v88h-43zM322 43h44v157h-44z"/></svg>
-      SOUNDMACHINE
+      <span class="mk">SOUNDMACHINE</span>
     </a>
     <nav class="nav" aria-label="Sections">
       <a href="#shows">Shows</a>
@@ -330,7 +359,15 @@ dialog::backdrop{background:rgba(0,0,0,.86)}
     </nav>
     <div class="hud">
       <span class="k clock">GDL <span id="clock">--:--:--</span></span>
-      <button class="mot" type="button" data-motion aria-pressed="true">Motion on</button>
+      <button class="mot" type="button" data-motion data-notr aria-pressed="true">Motion on</button>
+      <div class="lang" data-notr>
+        <button class="lbtn" id="lbtn" type="button" aria-expanded="false" aria-controls="lmenu"><svg class="gl" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.4"/><path d="M1.6 8h12.8M8 1.6c-2.3 2.1-2.3 10.7 0 12.8M8 1.6c2.3 2.1 2.3 10.7 0 12.8"/></svg><span class="vh" id="lword">Language</span><span id="lcode">EN</span><svg class="cv" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
+        <ul class="lmenu" id="lmenu" hidden>
+          <li><a href="?lang=en" hreflang="en" lang="en" data-lang="en"><span>English</span><span class="k">EN</span></a></li>
+          <li><a href="?lang=de" hreflang="de" lang="de" data-lang="de"><span>Deutsch</span><span class="k">DE</span></a></li>
+          <li><a href="?lang=es" hreflang="es" lang="es" data-lang="es"><span>Español</span><span class="k">ES</span></a></li>
+        </ul>
+      </div>
       <a class="pill" href="#booking">Book</a>
     </div>
   </div>
@@ -360,7 +397,7 @@ dialog::backdrop{background:rgba(0,0,0,.86)}
   </div>
 </section>
 
-<div class="ticker" aria-hidden="true"><div class="tr" id="ticker"></div></div>
+<div class="ticker" aria-hidden="true"><div class="tr" id="ticker" data-notr></div></div>
 
 <div class="facts">
   <div><b>20<i>+</i></b><span>years producing and performing electronic music</span></div>
@@ -377,15 +414,15 @@ dialog::backdrop{background:rgba(0,0,0,.86)}
     </div>
     <div class="shows">
       <div>
-        <div id="upcoming"></div>
+        <div id="upcoming" data-notr></div>
         <div class="sub" id="pastwrap">
           <p class="lab">Recent</p>
-          <ul class="list" id="past"></ul>
+          <ul class="list" id="past" data-notr></ul>
         </div>
       </div>
       <div>
         <p class="lab">Stages</p>
-        <ul class="stages list" id="stages"></ul>
+        <ul class="stages list" id="stages" data-notr></ul>
         <div class="sub">
           <p class="lab">Performed in</p>
           <div class="chips"><span>Mexico</span><span>Japan</span><span>England</span><span>Scotland</span></div>
@@ -401,13 +438,13 @@ dialog::backdrop{background:rgba(0,0,0,.86)}
       <div><p class="lab">Watch</p><h2>The visuals are another performer.</h2></div>
       <p class="lede">Clips from recent sets. Minimal geometry, monochrome graphics, data streams and audio-reactive systems, evolving with the music as one continuous system.</p>
     </div>
-    <div class="reel" id="reel"></div>
+    <div class="reel" id="reel" data-notr></div>
     <div class="full">
       <div>
         <h3>Full recordings</h3>
         <p class="more">More on <a href="https://youtube.com/soundmachinemx">YouTube</a> and <a href="https://instagram.com/soundmachinemx">Instagram</a>.</p>
       </div>
-      <ul class="vids" id="vids"></ul>
+      <ul class="vids" id="vids" data-notr></ul>
     </div>
   </div>
 </section>
@@ -419,10 +456,10 @@ dialog::backdrop{background:rgba(0,0,0,.86)}
       <p class="lede">A continuous 40-minute piece in five movements, from the recording of the body to its dissolution into data. The arc is fixed, but every performance is unrepeatable: the patterns are built, manipulated and improvised live.</p>
     </div>
     <div class="wave vf">
-      <div class="readout k"><span id="wmv">Five movements</span><span id="wtime">40:00</span></div>
+      <div class="readout k" data-notr><span id="wmv">Five movements</span><span id="wtime">40:00</span></div>
       <canvas id="wave" aria-hidden="true"></canvas>
     </div>
-    <ol class="moves" id="moves"></ol>
+    <ol class="moves" id="moves" data-notr></ol>
     <div class="cgrid">
       <div>
         <p class="lab">Concept</p>
@@ -432,7 +469,7 @@ dialog::backdrop{background:rgba(0,0,0,.86)}
       </div>
       <div>
         <p class="lab">The data the show is built from</p>
-        <ul class="data" id="data"></ul>
+        <ul class="data" id="data" data-notr></ul>
         <p class="k note">Contains intense volume and sudden light changes.</p>
       </div>
     </div>
@@ -443,8 +480,8 @@ dialog::backdrop{background:rgba(0,0,0,.86)}
   <div class="in">
     <p class="lab">Music</p>
     <h2 style="margin-top:20px">Recorded music</h2>
-    <div class="plat" id="plat"></div>
-    <div class="rels" id="rels"></div>
+    <div class="plat" id="plat" data-notr></div>
+    <div class="rels" id="rels" data-notr></div>
   </div>
 </section>
 
@@ -531,7 +568,7 @@ dialog::backdrop{background:rgba(0,0,0,.86)}
         <a href="#shows">Shows</a><a href="#watch">Watch</a><a href="#live">Live A/V</a><a href="#music" data-listen hidden>Music</a><a href="#info">Info</a><a href="#rider">Rider</a><a href="#booking">Booking</a>
       </nav>
     </div>
-    <div class="copy k"><span>© <span id="year">2027</span> SOUNDMACHINE</span><span>20.6597 N · 103.3496 W · Guadalajara, Mexico</span><button class="mot" type="button" data-motion aria-pressed="true">Motion on</button></div>
+    <div class="copy k"><span>© <span id="year">2027</span> SOUNDMACHINE</span><span>20.6597 N · 103.3496 W · Guadalajara, Mexico</span><button class="mot" type="button" data-motion data-notr aria-pressed="true">Motion on</button></div>
   </div>
 </footer>
 
@@ -539,7 +576,7 @@ dialog::backdrop{background:rgba(0,0,0,.86)}
 
 <dialog id="player" aria-label="Video player">
   <div class="pfr" id="pfr"></div>
-  <div class="pbar"><b id="ptitle"></b><span><a id="plink" href="https://youtube.com/soundmachinemx">Open on YouTube ↗</a></span><button class="btn" id="pclose" type="button">Close</button></div>
+  <div class="pbar"><b id="ptitle" data-notr></b><span><a id="plink" href="https://youtube.com/soundmachinemx">Open on YouTube ↗</a></span><button class="btn" id="pclose" type="button">Close</button></div>
 </dialog>
 
 <script>
@@ -604,11 +641,11 @@ const VIDEOS = [
 /* ======================= end of editable content ======================= */
 
 const MOVES = [
-  { n: 'I', es: 'Captura', en: 'Capture', a: 0, b: 7, d: 'Minimal pulses and background noise. The visual grid switches on: the system starts recording the room.' },
-  { n: 'II', es: 'Perfil', en: 'Profile', a: 7, b: 15, d: 'Broken IDM and breakbeat rhythms. Identity fragments and turns into data.' },
-  { n: 'III', es: 'Vigilancia', en: 'Surveillance', a: 15, b: 25, d: 'Peak density and glitch. The machine eye takes over the projection.' },
-  { n: 'IV', es: 'Ruido', en: 'Noise', a: 25, b: 33, d: 'Saturation, distortion and collapse: the loss of individuality.' },
-  { n: 'V', es: 'Residuo', en: 'Residue', a: 33, b: 40, d: 'Decomposition into drones and silence. What remains of the human?' }
+  { n: 'I', es: 'Captura', en: 'Capture', de: 'Erfassung', a: 0, b: 7, d: 'Minimal pulses and background noise. The visual grid switches on: the system starts recording the room.' },
+  { n: 'II', es: 'Perfil', en: 'Profile', de: 'Profil', a: 7, b: 15, d: 'Broken IDM and breakbeat rhythms. Identity fragments and turns into data.' },
+  { n: 'III', es: 'Vigilancia', en: 'Surveillance', de: 'Überwachung', a: 15, b: 25, d: 'Peak density and glitch. The machine eye takes over the projection.' },
+  { n: 'IV', es: 'Ruido', en: 'Noise', de: 'Rauschen', a: 25, b: 33, d: 'Saturation, distortion and collapse: the loss of individuality.' },
+  { n: 'V', es: 'Residuo', en: 'Residue', de: 'Überrest', a: 33, b: 40, d: 'Decomposition into drones and silence. What remains of the human?' }
 ];
 const DATA = ['Biometric data', 'Browsing history', 'Purchasing behavior', 'GPS locations', 'Social interactions', 'Algorithmic profiles'];
 const GENRES = ['IDM', 'Drum & bass', 'Breakbeat', 'Glitch', 'Bass music', 'No playback', 'Hardware only', 'Audio-reactive visuals', 'Ambient', 'Noise'];
@@ -618,46 +655,319 @@ const ok = u => typeof u === 'string' && /^https?:\/\//.test(u.trim());
 const pad = (n, l = 2) => String(Math.floor(n)).padStart(l, '0');
 const PLAY = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 0v12l10-6z"/></svg>';
 
-/* ---------- static content ---------- */
-const tick = GENRES.map(g => `<span>${esc(g)}</span>`).join('');
-$('ticker').innerHTML = tick + tick;
-$('year').textContent = new Date().getFullYear();
+/* =====================================================================
+   TRANSLATIONS. One line per text: 'English': ['Español', 'Deutsch'].
+   The English side must match the page word for word. Any text with
+   no line here stays in English in all three languages.
+   ===================================================================== */
+const TR = {
+  /* header, menus and player */
+  'Skip to content': ['Saltar al contenido', 'Zum Inhalt springen'],
+  'SOUNDMACHINE, back to top': ['SOUNDMACHINE, volver arriba', 'SOUNDMACHINE, nach oben'],
+  'Sections': ['Secciones', 'Bereiche'],
+  'Shows': ['Fechas', 'Termine'],
+  'Watch': ['Videos', 'Videos'],
+  'Live A/V': ['En vivo', 'Live-A/V'],
+  'Music': ['Música', 'Musik'],
+  'Book': ['Contratar', 'Buchen'],
+  'Booking': ['Contrataciones', 'Booking'],
+  'Language': ['Idioma', 'Sprache'],
+  'Motion on': ['Animación: sí', 'Animation: an'],
+  'Motion off': ['Animación: no', 'Animation: aus'],
+  'Footer': ['Pie de página', 'Fußzeile'],
+  'Video player': ['Reproductor de video', 'Videoplayer'],
+  'Open on YouTube ↗': ['Abrir en YouTube ↗', 'Auf YouTube öffnen ↗'],
+  'Close': ['Cerrar', 'Schließen'],
+  'SOUNDMACHINE: live electronic A/V from Guadalajara, Mexico. IDM, breakbeat and drum & bass performed 100% live on hardware, locked to audio-reactive monochrome visuals. Booking for festivals, clubs, galleries and art spaces.': ['SOUNDMACHINE: electrónica audiovisual en vivo desde Guadalajara, México. IDM, breakbeat y drum & bass interpretados 100% en vivo en hardware, sincronizados con visuales monocromáticas audiorreactivas. Contrataciones para festivales, clubes, galerías y espacios de arte.', 'SOUNDMACHINE: elektronische Live-A/V aus Guadalajara, Mexiko. IDM, Breakbeat und Drum & Bass, zu 100 % live auf Hardware gespielt, synchron zu audioreaktiven, monochromen Visuals. Buchbar für Festivals, Clubs, Galerien und Kunsträume.'],
 
+  /* opening */
+  'Introduction': ['Introducción', 'Einleitung'],
+  'Live A/V from Guadalajara, Mexico · 20.6597 N, 103.3496 W': ['A/V en vivo desde Guadalajara, México · 20.6597 N, 103.3496 W', 'Live-A/V aus Guadalajara, Mexiko · 20.6597 N, 103.3496 W'],
+  'Electronic music as an audiovisual system, performed live.': ['Música electrónica como sistema audiovisual, interpretada en vivo.', 'Elektronische Musik als audiovisuelles System, live gespielt.'],
+  'IDM, breakbeat and drum & bass built by hand on hardware, locked to audio-reactive monochrome visuals. No playback. No pre-recorded sets.': ['IDM, breakbeat y drum & bass construidos a mano en hardware, sincronizados con visuales monocromáticas audiorreactivas. Sin playback. Sin sets pregrabados.', 'IDM, Breakbeat und Drum & Bass, von Hand auf Hardware gebaut und synchron zu audioreaktiven, monochromen Visuals. Kein Playback. Keine vorproduzierten Sets.'],
+  'Watch live': ['Ver en vivo', 'Live ansehen'],
+  'Book a show': ['Contratar un show', 'Show buchen'],
+  'The SM monogram drawn as a field of dots, rippling like a signal': ['El monograma SM dibujado como un campo de puntos que ondula como una señal', 'Das SM-Monogramm als Punktfeld, das wie ein Signal pulsiert'],
+  'Dot field': ['Campo de puntos', 'Punktfeld'],
+  'years producing and performing electronic music': ['años produciendo e interpretando música electrónica', 'Jahre Produktion und Live-Auftritte mit elektronischer Musik'],
+  'countries: Mexico, Japan, England and Scotland': ['países: México, Japón, Inglaterra y Escocia', 'Länder: Mexiko, Japan, England und Schottland'],
+  'live on hardware, with no DJ software or playback': ['en vivo en hardware, sin software de DJ ni playback', 'live auf Hardware, ohne DJ-Software oder Playback'],
+  'free live-electronics events with EMOMx since 2023': ['eventos de electrónica en vivo de entrada libre con EMOMx desde 2023', 'kostenlose Live-Elektronik-Events mit EMOMx seit 2023'],
+
+  /* ticker and sound */
+  'Drum & bass': ['Drum & bass', 'Drum & Bass'],
+  'Bass music': ['Bass music', 'Bass Music'],
+  'No playback': ['Sin playback', 'Kein Playback'],
+  'Hardware only': ['Solo hardware', 'Nur Hardware'],
+  'Audio-reactive visuals': ['Visuales audiorreactivas', 'Audioreaktive Visuals'],
+  'Leftfield electronica': ['Electrónica leftfield', 'Leftfield Electronica'],
+  'Cinematic ambient': ['Ambient cinematográfico', 'Cinematic Ambient'],
+
+  /* shows */
+  'Every show is built live, so no two are the same.': ['Cada show se construye en vivo, por eso no hay dos iguales.', 'Jede Show entsteht live, darum gleicht keine der anderen.'],
+  'A single-table hardware setup for festivals, clubs, galleries and contemporary art spaces, with a 30 to 60 minute set.': ['Un setup de hardware en una sola mesa para festivales, clubes, galerías y espacios de arte contemporáneo, con un set de 30 a 60 minutos.', 'Ein Hardware-Setup auf einem einzigen Tisch für Festivals, Clubs, Galerien und Räume für zeitgenössische Kunst, mit einem Set von 30 bis 60 Minuten.'],
+  'Upcoming': ['Próximamente', 'Demnächst'],
+  'Played': ['Realizado', 'Gespielt'],
+  'Recent': ['Recientes', 'Zuletzt'],
+  'Stages': ['Escenarios', 'Bühnen'],
+  'Performed in': ['Se ha presentado en', 'Aufgetreten in'],
+  'Mexico': ['México', 'Mexiko'],
+  'Japan': ['Japón', 'Japan'],
+  'England': ['Inglaterra', 'England'],
+  'Scotland': ['Escocia', 'Schottland'],
+  'No dates announced right now. Booking for {y} is open.': ['Por ahora no hay fechas anunciadas. Las contrataciones para {y} están abiertas.', 'Derzeit sind keine Termine angekündigt. Buchungen für {y} sind offen.'],
+  'Festivals, clubs, galleries and contemporary art spaces, in Mexico and abroad.': ['Festivales, clubes, galerías y espacios de arte contemporáneo, en México y en el extranjero.', 'Festivals, Clubs, Galerien und Räume für zeitgenössische Kunst, in Mexiko und international.'],
+
+  /* watch */
+  'The visuals are another performer.': ['Las visuales son un segundo intérprete.', 'Die Visuals sind ein zweiter Performer.'],
+  'Clips from recent sets. Minimal geometry, monochrome graphics, data streams and audio-reactive systems, evolving with the music as one continuous system.': ['Clips de sets recientes. Geometría mínima, gráficos monocromáticos, flujos de datos y sistemas audiorreactivos que evolucionan con la música como un solo sistema continuo.', 'Clips aus aktuellen Sets. Minimale Geometrie, monochrome Grafik, Datenströme und audioreaktive Systeme, die sich mit der Musik als ein durchgehendes System entwickeln.'],
+  'Machine eye': ['Ojo-máquina', 'Maschinenauge'],
+  'HUD visuals, live 2026': ['Visuales HUD, en vivo 2026', 'HUD-Visuals, live 2026'],
+  'Beams and haze': ['Haces de luz y niebla', 'Lichtstrahlen und Nebel'],
+  'Live A/V set': ['Set A/V en vivo', 'Live-A/V-Set'],
+  'Watch the full set ▶': ['Ver el set completo ▶', 'Ganzes Set ansehen ▶'],
+  'Play the full set:': ['Reproducir el set completo:', 'Ganzes Set abspielen:'],
+  'Full recordings': ['Grabaciones completas', 'Komplette Aufnahmen'],
+  'More on': ['Más en', 'Mehr auf'],
+  'and': ['e', 'und'],
+  'Live at Cuerda Cultura, Guadalajara': ['En vivo en Cuerda Cultura, Guadalajara', 'Live bei Cuerda Cultura, Guadalajara'],
+  'Live at Visiones Sonoras, CMMAS': ['En vivo en Visiones Sonoras, CMMAS', 'Live bei Visiones Sonoras, CMMAS'],
+  'SOUNDMACHINE live': ['SOUNDMACHINE en vivo', 'SOUNDMACHINE live'],
+  'Live A/V set, excerpt I': ['Set A/V en vivo, fragmento I', 'Live-A/V-Set, Ausschnitt I'],
+  'Live A/V set, excerpt II': ['Set A/V en vivo, fragmento II', 'Live-A/V-Set, Ausschnitt II'],
+  'Live A/V set, excerpt III': ['Set A/V en vivo, fragmento III', 'Live-A/V-Set, Ausschnitt III'],
+  'Live A/V set, excerpt IV': ['Set A/V en vivo, fragmento IV', 'Live-A/V-Set, Ausschnitt IV'],
+  'Live A/V set, excerpt V': ['Set A/V en vivo, fragmento V', 'Live-A/V-Set, Ausschnitt V'],
+
+  /* live show */
+  'Live A/V show': ['Show A/V en vivo', 'Live-A/V-Show'],
+  'What is left of the human when we become data?': ['¿Qué queda de lo humano cuando nos convertimos en datos?', 'Was bleibt vom Menschen, wenn wir zu Daten werden?'],
+  'A continuous 40-minute piece in five movements, from the recording of the body to its dissolution into data. The arc is fixed, but every performance is unrepeatable: the patterns are built, manipulated and improvised live.': ['Pieza continua de 40 minutos en cinco movimientos, del registro del cuerpo a su disolución en datos. El arco de la obra es fijo, pero cada función es irrepetible: los patrones se construyen, se manipulan y se improvisan en vivo.', 'Ein durchgehendes Stück von 40 Minuten in fünf Sätzen, von der Aufzeichnung des Körpers bis zu seiner Auflösung in Daten. Der Bogen steht fest, doch jede Aufführung ist einmalig: Die Patterns werden live gebaut, verändert und improvisiert.'],
+  'Five movements': ['Cinco movimientos', 'Fünf Sätze'],
+  'Minimal pulses and background noise. The visual grid switches on: the system starts recording the room.': ['Pulsos mínimos y ruido de fondo. La retícula visual se enciende: el sistema comienza a registrar la sala.', 'Minimale Pulse und Hintergrundrauschen. Das visuelle Raster schaltet sich ein: Das System beginnt, den Raum aufzuzeichnen.'],
+  'Broken IDM and breakbeat rhythms. Identity fragments and turns into data.': ['Ritmos quebrados de IDM y breakbeat. La identidad se fragmenta y se convierte en datos.', 'Gebrochene IDM- und Breakbeat-Rhythmen. Die Identität zerfällt und wird zu Daten.'],
+  'Peak density and glitch. The machine eye takes over the projection.': ['Máxima densidad sonora y glitch. El ojo-máquina domina la proyección.', 'Maximale Dichte und Glitch. Das Maschinenauge übernimmt die Projektion.'],
+  'Saturation, distortion and collapse: the loss of individuality.': ['Saturación, distorsión y colapso: la pérdida de la individualidad.', 'Sättigung, Verzerrung und Kollaps: der Verlust der Individualität.'],
+  'Decomposition into drones and silence. What remains of the human?': ['Descomposición hacia drones y silencio. ¿Qué queda de lo humano?', 'Zerfall in Drones und Stille. Was bleibt vom Menschen?'],
+  'Concept': ['Concepto', 'Konzept'],
+  'The gradual disappearance of identity inside technological systems.': ['La desaparición gradual de la identidad dentro de los sistemas tecnológicos.', 'Das allmähliche Verschwinden der Identität in technologischen Systemen.'],
+  'SOUNDMACHINE explores the intersection of technology, surveillance, algorithmic systems and human identity. The stage becomes an audiovisual environment where rhythm, texture, light and movement form a language for reflecting on the digital condition.': ['SOUNDMACHINE explora la intersección entre tecnología, vigilancia, sistemas algorítmicos e identidad humana. El escenario se convierte en un entorno audiovisual donde ritmo, textura, luz y movimiento forman un lenguaje para reflexionar sobre la condición digital.', 'SOUNDMACHINE erkundet das Zusammenspiel von Technologie, Überwachung, algorithmischen Systemen und menschlicher Identität. Die Bühne wird zu einem audiovisuellen Raum, in dem Rhythmus, Textur, Licht und Bewegung eine Sprache bilden, um über die digitale Gegenwart nachzudenken.'],
+  'The music explores the tension between humanity and computation through evolving rhythms, fragmented melodies, controlled noise and machine-like structures.': ['La música explora la tensión entre lo humano y lo computacional a través de ritmos en evolución, melodías fragmentadas, ruido controlado y estructuras maquínicas.', 'Die Musik erkundet die Spannung zwischen Mensch und Rechenmaschine durch sich wandelnde Rhythmen, fragmentierte Melodien, kontrolliertes Rauschen und maschinenhafte Strukturen.'],
+  'The data the show is built from': ['Los datos con los que se construye el show', 'Die Daten, aus denen die Show gebaut ist'],
+  'Biometric data': ['Datos biométricos', 'Biometrische Daten'],
+  'Browsing history': ['Historial de navegación', 'Browserverlauf'],
+  'Purchasing behavior': ['Hábitos de compra', 'Kaufverhalten'],
+  'GPS locations': ['Ubicaciones GPS', 'GPS-Standorte'],
+  'Social interactions': ['Interacciones sociales', 'Soziale Interaktionen'],
+  'Algorithmic profiles': ['Perfiles algorítmicos', 'Algorithmische Profile'],
+  'Contains intense volume and sudden light changes.': ['Contiene pasajes de volumen intenso y cambios bruscos de luz.', 'Enthält Passagen mit hoher Lautstärke und plötzlichen Lichtwechseln.'],
+
+  /* music */
+  'Recorded music': ['Música grabada', 'Aufnahmen'],
+  'Cover of': ['Portada de', 'Cover von'],
+
+  /* info */
+  'SOUNDMACHINE at the machines on stage, lit by beams through haze': ['SOUNDMACHINE frente a sus máquinas en el escenario, entre haces de luz y niebla', 'SOUNDMACHINE an den Maschinen auf der Bühne, im Licht der Strahlen durch den Nebel'],
+  'Two decades of hardware-based performance.': ['Dos décadas de música en vivo con hardware.', 'Zwei Jahrzehnte Live-Performance auf Hardware.'],
+  'Based in Guadalajara, Mexico, SOUNDMACHINE is a live electronic artist focused on original hardware performance, combining intricate rhythmic programming with cinematic textures and minimalist audiovisual design.': ['Con base en Guadalajara, México, SOUNDMACHINE es un proyecto de electrónica en vivo centrado en la interpretación original en hardware, que combina una programación rítmica intrincada con texturas cinematográficas y un diseño audiovisual minimalista.', 'SOUNDMACHINE aus Guadalajara, Mexiko, ist ein Live-Elektronik-Projekt mit Fokus auf eigene Hardware-Performances und verbindet komplexe Rhythmusprogrammierung mit cineastischen Texturen und minimalistischem audiovisuellem Design.'],
+  'With roots in the early 2000s and the earlier projects Pantanor and Techkilla, SOUNDMACHINE has spent more than twenty years producing and performing, from underground experimental events to international stages.': ['Con raíces a principios de los años 2000 y antecedentes en los proyectos Pantanor y Techkilla, SOUNDMACHINE lleva más de veinte años produciendo y tocando en vivo, desde eventos experimentales underground hasta escenarios internacionales.', 'Mit Wurzeln in den frühen 2000ern und den früheren Projekten Pantanor und Techkilla produziert SOUNDMACHINE seit über zwanzig Jahren Musik und spielt live, von experimentellen Underground-Events bis zu internationalen Bühnen.'],
+  'Founder of EMOMx, Electronic Music Open Movement Mexico: more than 50 free events and over 100 artists programmed in Guadalajara since December 2023': ['Fundador de EMOMx, Electronic Music Open Movement México: más de 50 eventos de entrada libre y más de 100 artistas programados en Guadalajara desde diciembre de 2023', 'Gründer von EMOMx, Electronic Music Open Movement Mexico: über 50 kostenlose Events und mehr als 100 Artists im Programm in Guadalajara seit Dezember 2023'],
+  'Performances in Mexico, Japan, England and Scotland': ['Presentaciones en México, Japón, Inglaterra y Escocia', 'Auftritte in Mexiko, Japan, England und Schottland'],
+  "Active contributor to Mexico's live electronic music community": ['Parte activa de la comunidad de música electrónica en vivo en México', 'Aktiver Teil der Live-Elektronik-Szene in Mexiko'],
+  'Available for national and international bookings, and ready to travel with the show': ['Disponible para contrataciones nacionales e internacionales, con el show listo para viajar', 'Buchbar national und international, die Show ist reisefertig'],
+  'Sound': ['Sonido', 'Sound'],
+  '100% original music, sequenced and manipulated in real time, with rhythmic precision and live interpretation first.': ['Música 100% original, secuenciada y manipulada en tiempo real, con la precisión rítmica y la interpretación en vivo como prioridad.', '100 % eigene Musik, in Echtzeit sequenziert und bearbeitet, mit rhythmischer Präzision und Live-Interpretation im Vordergrund.'],
+
+  /* rider */
+  'Technical rider · 1 artist · live A/V set': ['Rider técnico · 1 artista · set A/V en vivo', 'Technischer Rider · 1 Künstler · Live-A/V-Set'],
+  'One table, two DIs and a screen.': ['Una mesa, dos cajas directas y una pantalla.', 'Ein Tisch, zwei DIs und eine Leinwand.'],
+  'The whole show fits on a single table, built for fast changeovers at festivals, clubs, galleries and cultural venues.': ['Todo el show cabe en una sola mesa, pensado para cambios rápidos en festivales, clubes, galerías y recintos culturales.', 'Die ganze Show passt auf einen einzigen Tisch, gemacht für schnelle Umbauten auf Festivals, in Clubs, Galerien und Kulturorten.'],
+  'Signal chain': ['Cadena de señal', 'Signalkette'],
+  'Image': ['Imagen', 'Bild'],
+  'Drums and analog synthesis': ['Caja de ritmos y síntesis analógica', 'Drums und analoge Synthese'],
+  'Sequencing and sampling': ['Secuenciación y muestreo', 'Sequencing und Sampling'],
+  'Stereo L/R': ['Estéreo L/R', 'Stereo L/R'],
+  'To 2 × DI boxes': ['A 2 cajas directas / DI', 'In 2 × DI-Boxen'],
+  'FOH console': ['Consola FOH', 'FOH-Pult'],
+  'Plus 1 monitor, full mix': ['Más 1 monitor, mezcla completa', 'Plus 1 Monitor, voller Mix'],
+  'MIDI controller': ['Controlador MIDI', 'MIDI-Controller'],
+  'Live control of the visuals': ['Control en vivo de las visuales', 'Live-Steuerung der Visuals'],
+  'Real-time visuals': ['Visuales en tiempo real', 'Echtzeit-Visuals'],
+  'From the laptop': ['Desde la laptop', 'Vom Laptop'],
+  'Projector or LED wall': ['Proyector o muro LED', 'Beamer oder LED-Wand'],
+  'Behind the artist': ['Detrás del artista', 'Hinter dem Künstler'],
+  'Stereo output L/R to 2 × professional DI boxes': ['Salida estéreo L/R a 2 cajas directas / DI profesionales', 'Stereo-Ausgang L/R in 2 × professionelle DI-Boxen'],
+  'FOH mixing console': ['Consola de mezcla FOH', 'FOH-Mischpult'],
+  '1 × monitor wedge, full mix': ['1 monitor de piso con mezcla completa', '1 × Bodenmonitor, voller Mix'],
+  'No microphones needed': ['No requiere micrófonos', 'Keine Mikrofone nötig'],
+  '1 × HDMI output from the laptop': ['1 salida HDMI desde la laptop', '1 × HDMI-Ausgang vom Laptop'],
+  'Projector or LED screen behind the artist': ['Proyector o pantalla LED detrás del artista', 'Beamer oder LED-Screen hinter dem Künstler'],
+  'Native resolution 1920 × 1080': ['Resolución nativa 1920 × 1080', 'Native Auflösung 1920 × 1080'],
+  'Stage area': ['Área de escenario', 'Bühnenfläche'],
+  '2 × 2.5 m': ['2 × 2.5 m', '2 × 2,5 m'],
+  'Minimum stage area': ['Área mínima de escenario', 'Minimale Bühnenfläche'],
+  '1 × sturdy table, about 180 × 100 cm': ['1 mesa firme de aprox. 180 × 100 cm', '1 × stabiler Tisch, ca. 180 × 100 cm'],
+  '4–6 power outlets at the table': ['4–6 contactos eléctricos junto a la mesa', '4–6 Steckdosen am Tisch'],
+  'Hardware, provided by the artist': ['Hardware, equipo propio del artista', 'Hardware, vom Künstler mitgebracht'],
+  'Timing': ['Tiempos', 'Zeitplan'],
+  'Set-up: 30 min': ['Montaje: 30 min', 'Aufbau: 30 Min.'],
+  'Soundcheck: 30 min': ['Prueba de sonido: 30 min', 'Soundcheck: 30 Min.'],
+  'Teardown: 15–20 min': ['Desmontaje: 15–20 min', 'Abbau: 15–20 Min.'],
+  'Set length: 30–60 min, flexible': ['Duración del set: 30–60 min, flexible', 'Setlänge: 30–60 Min., flexibel'],
+  'Logistics': ['Logística', 'Logistik'],
+  'All instruments travel with the artist': ['Todo el equipo viaja con el artista', 'Alle Instrumente reisen mit dem Künstler'],
+  'No backline beyond the table, DIs and a screen or video projector': ['No se requiere backline además de la mesa, las cajas directas y una pantalla o proyector', 'Kein Backline außer Tisch, DIs und Leinwand oder Beamer'],
+  'Configuration expandable per performance': ['Configuración ampliable según la presentación', 'Konfiguration je nach Auftritt erweiterbar'],
+  'The show has intense volume and sudden light changes': ['El show tiene pasajes de volumen intenso y cambios bruscos de luz', 'Die Show hat hohe Lautstärke und plötzliche Lichtwechsel'],
+  'Stage plot': ['Diagrama de escenario', 'Bühnenplan'],
+  'Top view': ['Vista superior', 'Draufsicht'],
+  'Stage plot, top view: projection screen or LED wall behind the artist; the artist behind a table holding laptop, MIDI controller for visuals, Analog Rytm MKII and Maschine MK3; monitor wedge, 4 to 6 power outlets and PA left and right; audience in front': ['Diagrama de escenario, vista superior: pantalla de proyección o muro LED detrás del artista; el artista detrás de una mesa con laptop, controlador MIDI para visuales, Analog Rytm MKII y Maschine MK3; monitor de piso, 4 a 6 contactos eléctricos y PA a izquierda y derecha; público al frente', 'Bühnenplan, Draufsicht: Leinwand oder LED-Wand hinter dem Künstler; der Künstler hinter einem Tisch mit Laptop, MIDI-Controller für Visuals, Analog Rytm MKII und Maschine MK3; Bodenmonitor, 4 bis 6 Steckdosen und PA links und rechts; Publikum vorne'],
+  'Projection screen / LED wall, behind the artist': ['Pantalla de proyección / muro LED, detrás del artista', 'Leinwand / LED-Wand, hinter dem Künstler'],
+  'Artist': ['Artista', 'Künstler'],
+  'MIDI ctrl, visuals': ['Ctrl MIDI, visuales', 'MIDI-Ctrl, Visuals'],
+  'Table · HDMI to screen · stereo L/R to FOH via 2 × DI': ['Mesa · HDMI a pantalla · estéreo L/R a FOH vía 2 cajas directas', 'Tisch · HDMI zur Leinwand · Stereo L/R zum FOH über 2 × DI'],
+  'Power × 4–6': ['Contactos × 4–6', 'Strom × 4–6'],
+  'Audience': ['Público', 'Publikum'],
+
+  /* booking and footer */
+  'Booking and press': ['Contrataciones y prensa', 'Booking und Presse'],
+  'Book SOUNDMACHINE.': ['Contrata a SOUNDMACHINE.', 'SOUNDMACHINE buchen.'],
+  'Available worldwide for festivals, clubs, galleries and contemporary art spaces. Press photos and the full press kit on request.': ['Disponible en todo el mundo para festivales, clubes, galerías y espacios de arte contemporáneo. Fotos de prensa y press kit completo a solicitud.', 'Weltweit buchbar für Festivals, Clubs, Galerien und Räume für zeitgenössische Kunst. Pressefotos und das komplette Pressekit auf Anfrage.'],
+  'Phone / WhatsApp': ['Teléfono / WhatsApp', 'Telefon / WhatsApp'],
+  'Base': ['Base', 'Standort'],
+  'Guadalajara, Mexico': ['Guadalajara, México', 'Guadalajara, Mexiko'],
+  '20.6597 N · 103.3496 W · Guadalajara, Mexico': ['20.6597 N · 103.3496 W · Guadalajara, México', '20.6597 N · 103.3496 W · Guadalajara, Mexiko']
+};
+
+/* ---------- language ---------- */
+const LANGS = ['en', 'de', 'es'];
+const LOC = { en: 'en-GB', de: 'de-DE', es: 'es-MX' };
+let lang = 'en';
+const norm = s => String(s).replace(/\s+/g, ' ').trim();
+const t = s => { if (lang === 'en') return s; const r = TR[norm(s)], v = r && r[lang === 'es' ? 0 : 1]; return v == null ? s : v; };
+const tf = (s, o) => t(s).replace(/\{(\w+)\}/g, (m, k) => (k in o ? o[k] : m));
+const pickLang = () => {
+  let q = null; try { q = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+  if (LANGS.includes(q)) return q;
+  let s = null; try { s = localStorage.getItem('sm-lang'); } catch (e) {}
+  if (LANGS.includes(s)) return s;
+  for (const x of navigator.languages || [navigator.language || '']) { const b = String(x).slice(0, 2).toLowerCase(); if (LANGS.includes(b)) return b; }
+  return 'en';
+};
+
+/* Static text is translated in place; the English original of each text stays on record. */
+const txtRec = new WeakMap(), attRec = new WeakMap();
+const swapText = s => { const m = s.match(/^(\s*)([\s\S]*?)(\s*)$/); return m[2] ? m[1] + t(m[2]) + m[3] : s; };
+function translateStatic() {
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+    acceptNode: n => n.nodeType === 1 && (n.hasAttribute('data-notr') || /^(script|style|svg)$/i.test(n.nodeName)) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
+  });
+  for (let n = w.nextNode(); n; n = w.nextNode()) {
+    if (n.nodeType === 3) {
+      let r = txtRec.get(n);
+      if (!r || n.nodeValue !== r.out) { r = { src: n.nodeValue }; txtRec.set(n, r); }
+      r.out = swapText(r.src);
+      if (n.nodeValue !== r.out) n.nodeValue = r.out;
+    } else for (const a of ['aria-label', 'alt']) {
+      if (!n.hasAttribute(a)) continue;
+      let m = attRec.get(n); if (!m) attRec.set(n, m = {});
+      const cur = n.getAttribute(a);
+      let r = m[a]; if (!r || cur !== r.out) r = m[a] = { src: cur };
+      r.out = t(r.src);
+      if (cur !== r.out) n.setAttribute(a, r.out);
+    }
+  }
+}
+
+/* ---------- content ---------- */
+$('year').textContent = new Date().getFullYear();
 const day = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
 const today = new Date(); today.setHours(0, 0, 0, 0);
-const fmt = (d, o) => d.toLocaleDateString('en-GB', o);
+const fmt = (d, o) => d.toLocaleDateString(LOC[lang], o);
 const gig = (s, up) => {
   const d = day(s.d);
-  const meta = [s.place, s.note && 'Set: ' + s.note].filter(Boolean).join(' · ');
-  return `<li class="gig"><div class="d"><b>${d.getDate()} ${esc(fmt(d, { month: 'short' }))}</b><span>${esc(fmt(d, { weekday: 'short' }))} ${d.getFullYear()}</span></div><div class="w"><b>${esc(s.event)}</b><span>${esc(meta)}</span></div><span class="t${up ? ' up' : ''}">${up ? 'Upcoming' : 'Played'}</span></li>`;
+  const meta = [t(s.place || ''), s.note && 'Set: ' + t(s.note)].filter(Boolean).join(' · ');
+  return `<li class="gig"><div class="d"><b>${d.getDate()} ${esc(fmt(d, { month: 'short' }))}</b><span>${esc(fmt(d, { weekday: 'short' }))} ${d.getFullYear()}</span></div><div class="w"><b>${esc(t(s.event))}</b><span>${esc(meta)}</span></div><span class="t${up ? ' up' : ''}">${esc(t(up ? 'Upcoming' : 'Played'))}</span></li>`;
 };
 const up = SHOWS.filter(s => day(s.d) >= today).sort((a, b) => day(a.d) - day(b.d));
 const past = SHOWS.filter(s => day(s.d) < today).sort((a, b) => day(b.d) - day(a.d));
-$('upcoming').innerHTML = up.length
-  ? `<p class="lab">Upcoming</p><ul class="list">${up.map(s => gig(s, true)).join('')}</ul>`
-  : `<div class="open"><b>No dates announced right now. Booking for ${today.getFullYear()} is open.</b><p>Festivals, clubs, galleries and contemporary art spaces, in Mexico and abroad.</p><a class="btn go" href="#booking">Book a show</a></div>`;
-$('past').innerHTML = past.map(s => gig(s, false)).join('');
 $('pastwrap').hidden = !past.length;
-$('stages').innerHTML = STAGES.map(([n, p]) => `<li><b>${esc(n)}</b><span>${esc(p)}</span></li>`).join('');
 
-$('reel').innerHTML = CLIPS.map((c, i) => `<figure class="card vf ${esc(c.size || '')}${c.dim ? ' dim' : ''}"><video muted loop playsinline preload="none" poster="${esc(c.poster)}" aria-hidden="true" tabindex="-1"><source src="${esc(c.src)}" type="video/mp4"></video><div class="sh"></div><span class="k tc">00:00:00:00</span><figcaption><div><b>${esc(c.title)}</b><span>${esc(c.sub)}</span></div>${c.yt ? '<span class="cue">Watch the full set ▶</span>' : ''}</figcaption>${c.yt ? `<button class="play" type="button" data-yt="${esc(c.yt)}" data-tall="${c.ytTall ? 1 : ''}" data-title="${esc(c.title + ', ' + c.sub)}" aria-label="Play the full set: ${esc(c.title)}"></button>` : ''}</figure>`).join('');
+$('reel').innerHTML = CLIPS.map(c => `<figure class="card vf ${esc(c.size || '')}${c.dim ? ' dim' : ''}"><video muted loop playsinline preload="none" poster="${esc(c.poster)}" aria-hidden="true" tabindex="-1"><source src="${esc(c.src)}" type="video/mp4"></video><div class="sh"></div><span class="k tc">00:00:00:00</span><figcaption><div><b></b><span></span></div>${c.yt ? '<span class="cue"></span>' : ''}</figcaption>${c.yt ? `<button class="play" type="button" data-yt="${esc(c.yt)}" data-tall="${c.ytTall ? 1 : ''}"></button>` : ''}</figure>`).join('');
 
-$('vids').innerHTML = VIDEOS.map(v => v.yt
-  ? `<li><button type="button" data-yt="${esc(v.yt)}" data-tall="${v.tall ? 1 : ''}" data-title="${esc(v.title)}"><span class="ic">${PLAY}</span><span class="vt">${esc(v.title)}</span><span class="k src">YouTube</span></button></li>`
-  : `<li><a href="${esc(v.url)}" target="_blank" rel="noopener"><span class="ic">${PLAY}</span><span class="vt">${esc(v.title)}</span><span class="k src">Drive ↗</span></a></li>`).join('');
+function renderContent() {
+  const tick = GENRES.map(g => `<span>${esc(t(g))}</span>`).join('');
+  $('ticker').innerHTML = tick + tick;
+  $('upcoming').innerHTML = up.length
+    ? `<p class="lab">${esc(t('Upcoming'))}</p><ul class="list">${up.map(s => gig(s, true)).join('')}</ul>`
+    : `<div class="open"><b>${esc(tf('No dates announced right now. Booking for {y} is open.', { y: today.getFullYear() }))}</b><p>${esc(t('Festivals, clubs, galleries and contemporary art spaces, in Mexico and abroad.'))}</p><a class="btn go" href="#booking">${esc(t('Book a show'))}</a></div>`;
+  $('past').innerHTML = past.map(s => gig(s, false)).join('');
+  $('stages').innerHTML = STAGES.map(([n, p]) => `<li><b>${esc(t(n))}</b><span>${esc(t(p))}</span></li>`).join('');
 
-$('moves').innerHTML = MOVES.map(m => `<li style="--m:${m.b - m.a}"><span class="n">${m.n} · ${pad(m.a)}–${pad(m.b)} min</span><h3>${esc(m.es)}</h3><span class="en">${esc(m.en)}</span><p>${esc(m.d)}</p></li>`).join('');
-$('data').innerHTML = DATA.map(d => `<li>${esc(d)}</li>`).join('');
+  [...$('reel').children].forEach((f, i) => {
+    const c = CLIPS[i], title = t(c.title), sub = t(c.sub);
+    f.querySelector('figcaption b').textContent = title;
+    f.querySelector('figcaption div span').textContent = sub;
+    const cue = f.querySelector('.cue'); if (cue) cue.textContent = t('Watch the full set ▶');
+    const b = f.querySelector('.play'); if (b) { b.dataset.title = title + ', ' + sub; b.setAttribute('aria-label', t('Play the full set:') + ' ' + title); }
+  });
 
-const plats = Object.entries(LISTEN).filter(([, u]) => ok(u));
-$('plat').innerHTML = plats.map(([k, u], i) => `<a class="btn${i ? '' : ' go'}" href="${esc(u.trim())}">${esc(NAMES[k] || k)}</a>`).join('');
-$('rels').innerHTML = RELEASES.filter(r => r && r.title).map(r => {
-  const links = Object.entries(r.links || {}).filter(([, u]) => ok(u));
-  const cov = r.cover ? `<img src="${esc(r.cover)}" alt="Cover of ${esc(r.title)}" loading="lazy">` : `<div class="ph"><i></i><span>${esc(r.title)}</span></div>`;
-  return `<article class="rel"><div class="cov">${cov}</div><h3>${esc(r.title)}</h3><p class="k meta">${esc([r.type, r.year].filter(Boolean).join(' · '))}</p>${links.length ? `<div class="rl">${links.map(([k, u]) => `<a href="${esc(u.trim())}">${esc(NAMES[k] || k)} ↗</a>`).join('')}</div>` : ''}</article>`;
-}).join('');
-const hasMusic = plats.length > 0 || $('rels').children.length > 0;
-document.querySelectorAll('[data-listen]').forEach(el => { el.hidden = !hasMusic; });
+  $('vids').innerHTML = VIDEOS.map(v => v.yt
+    ? `<li><button type="button" data-yt="${esc(v.yt)}" data-tall="${v.tall ? 1 : ''}" data-title="${esc(t(v.title))}"><span class="ic">${PLAY}</span><span class="vt">${esc(t(v.title))}</span><span class="k src">YouTube</span></button></li>`
+    : `<li><a href="${esc(v.url)}" target="_blank" rel="noopener"><span class="ic">${PLAY}</span><span class="vt">${esc(t(v.title))}</span><span class="k src">Drive ↗</span></a></li>`).join('');
+
+  $('moves').innerHTML = MOVES.map(m => `<li style="--m:${m.b - m.a}"><span class="n">${m.n} · ${pad(m.a)}–${pad(m.b)} min</span><h3 lang="es">${esc(m.es)}</h3>${lang === 'es' ? '' : `<span class="en">${esc(lang === 'de' ? m.de : m.en)}</span>`}<p>${esc(t(m.d))}</p></li>`).join('');
+  $('data').innerHTML = DATA.map(d => `<li>${esc(t(d))}</li>`).join('');
+
+  const plats = Object.entries(LISTEN).filter(([, u]) => ok(u));
+  $('plat').innerHTML = plats.map(([k, u], i) => `<a class="btn${i ? '' : ' go'}" href="${esc(u.trim())}">${esc(NAMES[k] || k)}</a>`).join('');
+  $('rels').innerHTML = RELEASES.filter(r => r && r.title).map(r => {
+    const links = Object.entries(r.links || {}).filter(([, u]) => ok(u));
+    const cov = r.cover ? `<img src="${esc(r.cover)}" alt="${esc(t('Cover of') + ' ' + r.title)}" loading="lazy">` : `<div class="ph"><i></i><span>${esc(r.title)}</span></div>`;
+    return `<article class="rel"><div class="cov">${cov}</div><h3>${esc(r.title)}</h3><p class="k meta">${esc([t(r.type || ''), r.year].filter(Boolean).join(' · '))}</p>${links.length ? `<div class="rl">${links.map(([k, u]) => `<a href="${esc(u.trim())}">${esc(NAMES[k] || k)} ↗</a>`).join('')}</div>` : ''}</article>`;
+  }).join('');
+  const hasMusic = plats.length > 0 || $('rels').children.length > 0;
+  document.querySelectorAll('[data-listen]').forEach(el => { el.hidden = !hasMusic; });
+}
+
+const metaDesc = document.querySelector('meta[name="description"]'), descEN = metaDesc.content;
+const canon = document.querySelector('link[rel="canonical"]'), BASE = 'https://soundmachinemx.com/';
+function applyLang(l) {
+  lang = LANGS.includes(l) ? l : 'en';
+  document.documentElement.lang = lang;
+  renderContent();
+  translateStatic();
+  metaDesc.content = t(descEN);
+  let q = null; try { q = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+  canon.href = BASE + (q === 'de' || q === 'es' ? '?lang=' + q : '');
+  document.querySelectorAll('.nav a').forEach(a => { a.dataset.t = a.textContent; });
+  $('lcode').textContent = lang.toUpperCase();
+  $('lword').textContent = t('Language');
+  document.querySelectorAll('#lmenu [data-lang]').forEach(a => { if (a.dataset.lang === lang) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  document.querySelectorAll('[data-motion]').forEach(b => { b.textContent = t(motion ? 'Motion on' : 'Motion off'); });
+  wave.last = '';
+  $('wmv').textContent = t('Five movements');
+  if (!motion) waveStill();
+}
+
+/* ---------- language menu ---------- */
+const lbtn = $('lbtn'), lmenu = $('lmenu'), lbox = lbtn.parentElement;
+const menu = on => { lmenu.hidden = !on; lbtn.setAttribute('aria-expanded', String(on)); };
+lbtn.addEventListener('click', () => menu(lmenu.hidden));
+lmenu.addEventListener('click', e => {
+  const a = e.target.closest('[data-lang]');
+  if (!a) return;
+  e.preventDefault(); menu(false); lbtn.focus();
+  const l = a.dataset.lang;
+  if (l === lang) return;
+  try { localStorage.setItem('sm-lang', l); } catch (e) {}
+  try { const u = new URL(location.href); if (l === 'en') u.searchParams.delete('lang'); else u.searchParams.set('lang', l); history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (e) {}
+  applyLang(l);
+  if (motion) { decode($('lcode'), 360); document.body.classList.remove('swap'); void document.body.offsetWidth; document.body.classList.add('swap'); }
+});
+document.addEventListener('click', e => { if (!lmenu.hidden && !lbox.contains(e.target)) menu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !lmenu.hidden) { menu(false); lbtn.focus(); } });
+lbox.addEventListener('focusout', e => { if (e.relatedTarget && !lbox.contains(e.relatedTarget)) menu(false); });
 
 /* ---------- player ---------- */
 const dlg = $('player');
@@ -816,7 +1126,7 @@ function drawWave(t, still) {
 function waveStill() {
   drawWave(0, true);
   wave.last = '';
-  $('wmv').textContent = 'Five movements'; $('wtime').textContent = '40:00';
+  $('wmv').textContent = t('Five movements'); $('wtime').textContent = '40:00';
   [...$('moves').children].forEach(li => li.classList.remove('on'));
 }
 
@@ -827,11 +1137,13 @@ const dataStep = () => { const li = $('data').children; [...li].forEach((el, i) 
 /* ---------- title decode ---------- */
 const GLY = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/<>[]';
 function decode(el, ms) {
-  const fin = el.dataset.t || el.textContent, t0 = performance.now();
+  const tn = el.firstChild;
+  if (!tn || tn.nodeType !== 3) return;
+  const fin = el.dataset.t || tn.nodeValue, t0 = performance.now();
   const step = now => {
     const p = (now - t0) / ms;
-    el.textContent = [...fin].map((ch, i) => (p * fin.length * 1.3 - i > 1 || ch === ' ') ? ch : GLY[Math.floor(Math.random() * GLY.length)]).join('');
-    if (p < 1) requestAnimationFrame(step); else el.textContent = fin;
+    tn.nodeValue = [...fin].map((ch, i) => (p * fin.length * 1.3 - i > 1 || ch === ' ') ? ch : GLY[Math.floor(Math.random() * GLY.length)]).join('');
+    if (p < 1) requestAnimationFrame(step); else tn.nodeValue = el.dataset.t || fin;
   };
   requestAnimationFrame(step);
 }
@@ -851,7 +1163,7 @@ const kick = () => { if (motion && !raf && (field.on || wave.on)) raf = requestA
 function setMotion(on, first) {
   motion = on;
   document.documentElement.classList.toggle('still', !on);
-  document.querySelectorAll('[data-motion]').forEach(b => { b.textContent = on ? 'Motion on' : 'Motion off'; b.setAttribute('aria-pressed', String(on)); });
+  document.querySelectorAll('[data-motion]').forEach(b => { b.textContent = t(on ? 'Motion on' : 'Motion off'); b.setAttribute('aria-pressed', String(on)); });
   syncVideos();
   clearInterval(dTimer);
   if (on) {
@@ -898,6 +1210,7 @@ const onScroll = () => {
 };
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
+applyLang(pickLang());
 setMotion(motion, true);
 if (!motion) { drawField(0, true); waveStill(); }
 }
