@@ -97,9 +97,9 @@ If you move the site to another domain, change `canonical`, `og:url` and `og:ima
 
 ## Notes on the content
 
-All text comes from the SOUNDMACHINE press kit (EPK and one-sheet). Two details differ between versions of the kit, and the site uses the one-sheet's figures:
+All text comes from the SOUNDMACHINE press kit (EPK and one-sheet) and the Exploraciones Sonoras application. Two details differ between these documents:
 
-- Soundcheck: 30 min (the larger EPK says 45–60 min)
-- Table: about 180 × 100 cm (the larger EPK says 180–240 cm)
+- Soundcheck: 30 min, from the one-sheet (the larger EPK says 45–60 min)
+- Table: about 180 × 80 cm, from the Exploraciones Sonoras application (the one-sheet says 180 × 100 cm, the larger EPK 180–240 cm)
 
 Change them in the Technical rider section of `index.html` if needed.
